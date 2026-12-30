@@ -1,14 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.recordseal/mcp-server",
-  "title": "RecordSeal — verifiable US public-record answers for AI agents",
+  "title": "RecordSeal \u2014 verifiable US public-record answers for AI agents",
   "description": "RecordSeal MCP server: issue a 50-credit trial API key and query entity answers about US public records with a signed provenance receipt.",
   "version": "0.1.0",
   "websiteUrl": "https://recordseal.app/?channel=mcp-registry",
   "repository": {
     "url": "https://github.com/recordseal/mcp-server",
-    "source": "github",
-    "subfolder": "apps/recordseal/mcp"
+    "source": "github"
   },
   "packages": [
     {

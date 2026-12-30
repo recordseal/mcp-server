@@ -5,11 +5,9 @@ signed provenance receipt from the RecordSeal API.
 
 **Status: not published to npm, and the API is not deployed.** The package is staged
 (`private: false`, `publishConfig.access: "public"`) so the operator can publish it
-after the API is live. Until then it runs against a local `wrangler dev`:
+after the API is live. The API is live at https://api.recordseal.app; for a local server see https://github.com/recordseal/recordseal.
 
 ```sh
-# terminal 1: the API (see ../api/README.md for the secret)
-cd ../api && npx wrangler dev
 
 # terminal 2: this server
 RECORDSEAL_API_URL=http://127.0.0.1:8787 node src/cli.js
@@ -79,7 +77,7 @@ An MCP host entry looks like:
   "mcpServers": {
     "recordseal": {
       "command": "node",
-      "args": ["/path/to/apps/recordseal/mcp/src/cli.js"],
+      "args": ["/path/to/mcp-server/src/cli.js"],
       "env": { "RECORDSEAL_API_URL": "http://127.0.0.1:8787" }
     }
   }
@@ -104,7 +102,7 @@ a network failure. The client never puts the key in an error message.
 
 - Not published. `npm publish` is the operator's step after the API is live.
 - The API has no data ingestion, no Stripe top-up and no stored licence checks; see
-  [../README.md](../README.md).
+  the RecordSeal API docs at https://recordseal.app/ and https://github.com/recordseal/recordseal.
 - No receipt verifier is shipped here: the receipt is HMAC-SHA256 with a shared secret,
   so verification is for a secret holder, not a public consumer. The Ed25519/JWS
   verifier is the next step.
