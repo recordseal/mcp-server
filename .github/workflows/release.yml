@@ -1,4 +1,6 @@
-# Release workflow for @recordseal/mcp-server (npm Trusted Publisher: org recordseal, repo mcp-server, workflow release.yml).
+# Release workflow for @recordseal/mcp-server.
+# npm Trusted Publisher: org recordseal, repo mcp-server, workflow release.yml.
+# Publishes on a tag v*; skips versions already on npm.
 name: release
 on:
   push:
@@ -14,7 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm >= 11.5.1 and NO NODE_AUTH_TOKEN/.npmrc auth entry:
+      # setup-node's registry-url would write one with the GitHub token, and npm then
+      # authenticates with the wrong credential (404 at PUT).
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm test
       - name: Publish if not on npm
