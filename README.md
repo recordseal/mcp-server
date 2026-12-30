@@ -3,9 +3,7 @@
 RecordSeal MCP server (stdio): issue a trial API key and query entity answers with a
 signed provenance receipt from the RecordSeal API.
 
-**Status: not published to npm, and the API is not deployed.** The package is staged
-(`private: false`, `publishConfig.access: "public"`) so the operator can publish it
-after the API is live. The API is live at https://api.recordseal.app; for a local server see https://github.com/recordseal/recordseal.
+**Status: live.** `@recordseal/mcp-server` is published on npm (`npx @recordseal/mcp-server`), the API is live at https://api.recordseal.app, and https://recordseal.app is live. For a local API server see https://github.com/recordseal/recordseal.
 
 ```sh
 
@@ -76,16 +74,16 @@ An MCP host entry looks like:
 {
   "mcpServers": {
     "recordseal": {
-      "command": "node",
-      "args": ["/path/to/mcp-server/src/cli.js"],
-      "env": { "RECORDSEAL_API_URL": "http://127.0.0.1:8787" }
+      "command": "npx",
+      "args": ["@recordseal/mcp-server"],
+      "env": { "RECORDSEAL_API_URL": "https://api.recordseal.app" }
     }
   }
 }
 ```
 
-After the package is published, `npx @recordseal/mcp-server` is the same entry point
-(`bin`: `mcp-server`, `recordseal-mcp`).
+`npx @recordseal/mcp-server` is the published entry point (`bin`: `mcp-server`,
+`recordseal-mcp`).
 
 ## Tests
 
