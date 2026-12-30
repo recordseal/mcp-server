@@ -1,0 +1,27 @@
+# Release workflow for @recordseal/mcp-server (npm Trusted Publisher: org recordseal, repo mcp-server, workflow release.yml).
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      - name: Publish if not on npm
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@recordseal/mcp-server@$VERSION" version >/dev/null 2>&1; then
+            echo "@recordseal/mcp-server@$VERSION already on npm; skipping."
+          else
+            npm publish --access public --provenance
+          fi
