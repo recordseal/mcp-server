@@ -1,6 +1,6 @@
 {
   "name": "@recordseal/mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "RecordSeal MCP server: issue a trial API key and query entity answers with a signed provenance receipt from the RecordSeal API.",
   "license": "MIT",
   "type": "module",
